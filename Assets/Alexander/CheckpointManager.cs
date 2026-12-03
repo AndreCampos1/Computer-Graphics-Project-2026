@@ -3,14 +3,13 @@ using UnityEngine;
 
 public class CheckpointManager : MonoBehaviour
 {
-    //Material stuff
-    private Material lastMaterial;
-    private Material currentMaterial;
-
     [Header("Current Checkpoint")]
-    [SerializeField] Collider CurrentCheckpoint;
+    [SerializeField] GameObject currentCheckpoint;
 
-    [Header("Checkpoints")]
+    [Header("Game Manager")]
+    [SerializeField] GameManager gameManager;
+
+    [Header("Checkpoint colliders")]
     [SerializeField] GameObject checkpoint1;
     [SerializeField] GameObject checkpoint2;
     [SerializeField] GameObject checkpoint3;
@@ -22,58 +21,80 @@ public class CheckpointManager : MonoBehaviour
 
     public void Start()
     {
-        CurrentCheckpoint = checkpoint1.GetComponent<Collider>();
-        currentMaterial = CurrentCheckpoint.GetComponent<Renderer>().material;
-        PrepareCurrentMaterial();
+        currentCheckpoint = checkpoint1;
+        currentCheckpoint.GetComponent<CheckpointInstance>().IsCurrentCheckpoint();
     }
 
-    public void OnTriggerEnter(Collider CurrentCheckpoint)
+    public void PromptCheckpointManager(Collider checkpointTrigger)
     {
-        if (CurrentCheckpoint.CompareTag("Player"))
+        if (checkpointTrigger.gameObject == currentCheckpoint)
         {
-            PrepareLastMaterial();
+            Debug.Log("Checkpoint Triggered");
+            currentCheckpoint.GetComponent<CheckpointInstance>().IsPastCheckpoint();
             SetupNextCheckpoint();
-            PrepareCurrentMaterial();
+            currentCheckpoint.GetComponent<CheckpointInstance>().IsCurrentCheckpoint();
         }
-            
+        else
+        {
+            Debug.Log("Wrong Checkpoint Triggered");
+        }
     }
 
     //I don't know how to automate this.
     public void SetupNextCheckpoint()
     {
-        if (CurrentCheckpoint == checkpoint1.GetComponent<Collider>())
+        if (currentCheckpoint == checkpoint1 && checkpoint2 != null)
         {
-            CurrentCheckpoint = checkpoint2.GetComponent<Collider>();
+            currentCheckpoint = checkpoint2;
         }
-        else if (CurrentCheckpoint == checkpoint2.GetComponent<Collider>())
+        else if (currentCheckpoint == checkpoint1 && checkpoint2 == null)
         {
-            CurrentCheckpoint = checkpoint3.GetComponent<Collider>();
+            gameManager.EndGame();
         }
-        else if (CurrentCheckpoint == checkpoint3.GetComponent<Collider>())
-        {
-            CurrentCheckpoint = checkpoint4.GetComponent<Collider>();
-        }
-        else if (CurrentCheckpoint == checkpoint4.GetComponent<Collider>())
-        {
-            CurrentCheckpoint = checkpoint5.GetComponent<Collider>();
-        }
-        else if (CurrentCheckpoint == checkpoint5.GetComponent<Collider>())
-        {
-            CurrentCheckpoint = checkpoint6.GetComponent<Collider>();
-        }
-        else if (CurrentCheckpoint == checkpoint6.GetComponent<Collider>())
-        {
-            CurrentCheckpoint = checkpoint7.GetComponent<Collider>();
-        }
-    }
 
-    public void PrepareCurrentMaterial()
-    {
-        currentMaterial.SetInt("_IsCurrent", 1);
-    }
+        else if (currentCheckpoint == checkpoint2 && checkpoint3 != null)
+        {
+            currentCheckpoint = checkpoint3;
+        }
+        else if (currentCheckpoint == checkpoint2 && checkpoint3 == null)
+        {
+            gameManager.EndGame();
+        }
 
-    public void PrepareLastMaterial()
-    {
-        lastMaterial.SetInt("_IsPast", 1);
+        else if (currentCheckpoint == checkpoint3 && checkpoint4 != null)
+        {
+            currentCheckpoint = checkpoint4;
+        }
+        else if (currentCheckpoint == checkpoint3 && checkpoint4 == null)
+        {
+            gameManager.EndGame();
+        }
+
+        else if (currentCheckpoint == checkpoint4 && checkpoint5 != null)
+        {
+            currentCheckpoint = checkpoint5;
+        }
+        else if (currentCheckpoint == checkpoint4 && checkpoint5 == null)
+        {
+            gameManager.EndGame();
+        }
+
+        else if (currentCheckpoint == checkpoint5 && checkpoint6 != null)
+        {
+            currentCheckpoint = checkpoint6;
+        }
+        else if (currentCheckpoint == checkpoint5 && checkpoint6 == null)
+        {
+            gameManager.EndGame();
+        }
+
+        else if (currentCheckpoint == checkpoint6 && checkpoint7 != null)
+        {
+            currentCheckpoint = checkpoint7;
+        }
+        else if (currentCheckpoint == checkpoint6 && checkpoint7 == null)
+        {
+            gameManager.EndGame();
+        }
     }
 }
