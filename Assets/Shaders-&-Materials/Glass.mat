@@ -92,7 +92,7 @@ Material:
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DistortionPower: 1
-    - _DistortionStrength: 1
+    - _DistortionStrength: 0
     - _DstBlend: 0
     - _GlossMapScale: 1
     - _Glossiness: 0.5
@@ -104,9 +104,9 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Reflectiness: 0
-    - _ReflectionIntensity: 1
+    - _ReflectionIntensity: 0
     - _RimPower: 8
-    - _Smoothness: 0.9
+    - _Smoothness: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -118,6 +118,6 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlassColor: {r: 0.18867922, g: 0.17354928, b: 0.17354928, a: 0.1764706}
-    - _RimColor: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 0}
+    - _RimColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
