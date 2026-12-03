@@ -11,8 +11,6 @@ public class Toggle : MonoBehaviour
     private Renderer debugRenderer;
     private Material debugMaterial;
 
-    private bool toggle = false;
-
     void Start()
     {
         objRenderer = this.GetComponent<Renderer>();
@@ -27,7 +25,7 @@ public class Toggle : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) SetLightingState(1); // No Lighting
+        if (Input.GetKeyDown(KeyCode.Alpha1)) SetLightingState(1); // No Shaders
         if (Input.GetKeyDown(KeyCode.Alpha2)) SetLightingState(2); // Ambient Only
     }
 
