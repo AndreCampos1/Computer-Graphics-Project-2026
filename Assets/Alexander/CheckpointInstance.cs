@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 
 public class CheckpointInstance : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class CheckpointInstance : MonoBehaviour
 
     [Header("Checkpoint Materials")]
     public Material checkpointMaterial;
+    [SerializeField] public GameObject checkpointLight;
 
     private void Start()
     {
@@ -37,10 +39,20 @@ public class CheckpointInstance : MonoBehaviour
     public void IsCurrentCheckpoint()
     {
         checkpointMaterial.SetInt("_IsCurrent", 1);
+        checkpointLight.GetComponent<Light>().color = checkpointMaterial.GetColor("_CurrentColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_CurrentColor"), 1f);
     }
 
     public void IsPastCheckpoint()
     {
         checkpointMaterial.SetInt("_IsPast", 1);
+        checkpointLight.GetComponent<Light>().color = checkpointMaterial.GetColor("_PastColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_PastColor"), 1f);
     }
 }
+
+// public gameObject object
+// public material objectdefault
+//
+// if toggle == true
+//      object.getcomponent<material>() = objectdefault
+// else
+//      object.getcomponent<material>() = AssetDatabase.FindAssets("t.debug")

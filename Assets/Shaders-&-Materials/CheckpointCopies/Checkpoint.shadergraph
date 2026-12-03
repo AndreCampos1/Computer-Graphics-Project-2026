@@ -29,6 +29,9 @@
         },
         {
             "m_Id": "1b5f3e5aeef34e9bb7d8ae7e24421b31"
+        },
+        {
+            "m_Id": "856067bf84474f378c4a81680a7465c5"
         }
     ],
     "m_Keywords": [],
@@ -436,8 +439,8 @@
     ],
     "m_VertexContext": {
         "m_Position": {
-            "x": 589.9999389648438,
-            "y": -388.6666259765625
+            "x": 615.0000610351563,
+            "y": -371.9999084472656
         },
         "m_Blocks": [
             {
@@ -453,8 +456,8 @@
     },
     "m_FragmentContext": {
         "m_Position": {
-            "x": 589.9999389648438,
-            "y": -188.66664123535157
+            "x": 615.0000610351563,
+            "y": -171.9999542236328
         },
         "m_Blocks": [
             {
@@ -652,6 +655,9 @@
         },
         {
             "m_Id": "1b5f3e5aeef34e9bb7d8ae7e24421b31"
+        },
+        {
+            "m_Id": "856067bf84474f378c4a81680a7465c5"
         }
     ]
 }
@@ -2136,6 +2142,29 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.BooleanShaderProperty",
+    "m_ObjectId": "856067bf84474f378c4a81680a7465c5",
+    "m_Guid": {
+        "m_GuidSerialized": "18186a2c-a8b4-4ef4-aee8-9142e87590f3"
+    },
+    "m_Name": "Toggle",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Toggle",
+    "m_DefaultReferenceName": "_Toggle",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_Value": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.BlockNode",
     "m_ObjectId": "86dd6938e7084303b54c91226d8542f6",
     "m_Group": {
@@ -2722,7 +2751,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"ff17b77b722d7cf42a107685187eb6f5\",\"type\":3}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -2892,10 +2921,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 421.3332824707031,
-            "y": -109.33332061767578,
-            "width": 148.00003051757813,
-            "height": 36.00004577636719
+            "x": 413.0000305175781,
+            "y": -3.9999711513519289,
+            "width": 146.99996948242188,
+            "height": 33.999969482421878
         }
     },
     "m_Slots": [
