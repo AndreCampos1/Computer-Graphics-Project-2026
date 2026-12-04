@@ -3,7 +3,7 @@ using UnityEngine;
 public class SpinningBlade : MonoBehaviour
 {
     public GameObject blade;
-    public int rotationSpeed = 1;
+    public float rotationSpeed = 300f;
     
     // Update is called once per frame
     void Update()
