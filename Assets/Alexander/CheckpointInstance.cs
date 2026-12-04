@@ -48,11 +48,3 @@ public class CheckpointInstance : MonoBehaviour
         checkpointLight.GetComponent<Light>().color = checkpointMaterial.GetColor("_PastColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_PastColor"), 1f);
     }
 }
-
-// public gameObject object
-// public material objectdefault
-//
-// if toggle == true
-//      object.getcomponent<material>() = objectdefault
-// else
-//      object.getcomponent<material>() = AssetDatabase.FindAssets("t.debug")
