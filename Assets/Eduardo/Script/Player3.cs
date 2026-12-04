@@ -23,12 +23,17 @@ public class Player3 : MonoBehaviour
     private bool sprinting;
     private bool jumpQueued;
     private bool isGrounded;
+    private GameObject[] lights;
+
+    private bool lightsOn = true;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
 
         SphereCollider sc = GetComponent<SphereCollider>();
+
+        lights = GameObject.FindGameObjectsWithTag("Light");
 
         if (cameraTransform == null)
         {
@@ -54,6 +59,7 @@ public class Player3 : MonoBehaviour
         sprinting = Input.GetKey(KeyCode.LeftShift);
 
         if (Input.GetButtonDown("Jump")) jumpQueued = true;
+        if (Input.GetKeyDown(KeyCode.Tab)) ToggleLight();
     }
 
     void FixedUpdate()
@@ -76,5 +82,15 @@ public class Player3 : MonoBehaviour
         if(jumpQueued && isGrounded) rb.AddForce(Vector3.up * jumpSpeed, ForceMode.VelocityChange);
 
         jumpQueued = false;
+    }
+
+    void ToggleLight()
+    {
+        lightsOn = !lightsOn;
+
+        for (int i = 0; i < lights.Length; i++)
+        {
+            lights[i].SetActive(lightsOn);
+        }
     }
 }

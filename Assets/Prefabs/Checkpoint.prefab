@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6288467714017403748}
   - component: {fileID: 2696139385679058847}
   - component: {fileID: 8245224144605046918}
+  - component: {fileID: 7753365875509055780}
   m_Layer: 0
   m_Name: CheckpointCylinder
   m_TagString: Untagged
@@ -86,6 +87,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7753365875509055780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502723520507065173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e0b74664ceff7b4999b393429a5e785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objRenderer: {fileID: 0}
+  objMaterial: {fileID: 0}
 --- !u!1 &2729304829584378874
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,6 +112,7 @@ GameObject:
   - component: {fileID: 8947975015089079320}
   - component: {fileID: 1094607042090038281}
   - component: {fileID: 4064786448886268652}
+  - component: {fileID: 6657496300573066309}
   m_Layer: 0
   m_Name: Rotated Label
   m_TagString: Untagged
@@ -172,6 +188,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6657496300573066309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2729304829584378874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e0b74664ceff7b4999b393429a5e785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objRenderer: {fileID: 0}
+  objMaterial: {fileID: 0}
 --- !u!1 &3998591889396825583
 GameObject:
   m_ObjectHideFlags: 0
@@ -261,6 +291,7 @@ GameObject:
   - component: {fileID: 5649094353445284536}
   - component: {fileID: 9100931347715380273}
   - component: {fileID: 7757106104156483969}
+  - component: {fileID: 4503706400202180384}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -336,6 +367,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4503706400202180384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8659067895599106948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e0b74664ceff7b4999b393429a5e785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objRenderer: {fileID: 0}
+  objMaterial: {fileID: 0}
 --- !u!1 &8794894221309306035
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,7 +394,7 @@ GameObject:
   - component: {fileID: 8564216443191612921}
   m_Layer: 0
   m_Name: Point Light
-  m_TagString: Untagged
+  m_TagString: Light
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
