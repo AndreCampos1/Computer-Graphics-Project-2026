@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class FogController : MonoBehaviour
 {
@@ -10,6 +11,10 @@ public class FogController : MonoBehaviour
     private bool isPlayerInFogZone = false;
     private float fogTransitionPercent;
 
+    [SerializeField] Volume globalVolume;
+    [SerializeField] float maxAberration = 0.7f;
+    private float aberrattionTransitionPercent;
+
     //To debug, switch this to public and watch the value in the inspector.
     private float CurrentFogDensity = 0f;
 
@@ -18,6 +23,7 @@ public class FogController : MonoBehaviour
         RenderSettings.fog = EnableFog;
         RenderSettings.fogColor = FogColor;
         fogTransitionPercent = (1/FogTransitionSeconds)*MaxFogDensity;
+        aberrattionTransitionPercent = (1/FogTransitionSeconds)*maxAberration;
     }
 
     //If the player enters a trigger collider, fade in fog. If the player exits the trigger collider, fade out fog.
@@ -42,11 +48,17 @@ public class FogController : MonoBehaviour
         {
             RenderSettings.fogDensity = Mathf.MoveTowards(RenderSettings.fogDensity, MaxFogDensity, fogTransitionPercent*Time.deltaTime);
             CurrentFogDensity = RenderSettings.fogDensity;
+
+            globalVolume.profile.TryGet(out UnityEngine.Rendering.Universal.ChromaticAberration aberration);
+            aberration.intensity.value = Mathf.MoveTowards(aberration.intensity.value, maxAberration, aberrattionTransitionPercent * Time.deltaTime);
         }
         else
         {
             RenderSettings.fogDensity = Mathf.MoveTowards(RenderSettings.fogDensity, 0, fogTransitionPercent*Time.deltaTime);
             CurrentFogDensity = RenderSettings.fogDensity;
+
+            globalVolume.profile.TryGet(out UnityEngine.Rendering.Universal.ChromaticAberration aberration);
+            aberration.intensity.value = Mathf.MoveTowards(aberration.intensity.value, 0, aberrattionTransitionPercent * Time.deltaTime);
         }
     }
 }
