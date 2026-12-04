@@ -5205,7 +5205,6 @@ ParticleSystem:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          outSlope: 1
           time: 0.012999075
           value: 0.45454383
           inSlope: 2.0937474
