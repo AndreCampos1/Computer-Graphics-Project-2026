@@ -32,16 +32,19 @@ I also made the script to toggle the shaders on and off for showcase. I made it 
 <img width="402" height="146" alt="Screenshot 2026-10-27 213214" src="https://github.com/user-attachments/assets/c7a72865-a96b-4250-aa3c-05fddec6ac56" />
 
 When the key is pressed, all the shader properties are disabled. After that, the code turns on the shaders that are intended to be turned on.
+
 <img width="573" height="183" alt="Screenshot 2026-10-27 213501" src="https://github.com/user-attachments/assets/c2ca03a4-355e-4826-ab10-5e652b57a8b1" />
 <img width="577" height="275" alt="Screenshot 2026-10-27 213537" src="https://github.com/user-attachments/assets/5128ee73-ad9c-4be5-bfa2-cc0e2d78166d" />
 <img width="580" height="366" alt="Screenshot 2026-10-27 213546" src="https://github.com/user-attachments/assets/86fd0957-667c-423f-86b2-2169bb5f1510" />
 <img width="607" height="192" alt="Screenshot 2026-10-27 213556" src="https://github.com/user-attachments/assets/109088f9-dc76-447b-9e6d-daac866d5724" />
 
 I added a way to toggle shaders on/off, to satisfy the requirement by pressing 1 and 2. I did so by putting a script on everything that I want the material to change and made it so that the material is swapped with the default one at the same time.
+
 <img width="627" height="667" alt="image" src="https://github.com/user-attachments/assets/0bd0234d-da63-40eb-8a39-2ac5d6afdde4" />
 <img width="1392" height="590" alt="image" src="https://github.com/user-attachments/assets/9b1c4d91-fb97-46a8-9afb-59b1a1a151ef" />
 
 We didn't know if what the requirement meant by "Lighting and some effects (at least two) must be able to be TOGGLED on/off" meant directional light and such, so what I did is add a script that gets all the objects with the "Light" tag and disables it. Effects can also be tagged and disabled.
+
 <img width="348" height="200" alt="image" src="https://github.com/user-attachments/assets/9c4dd06e-1d04-4d92-bf68-d25e3917e861" />
 <img width="1061" height="552" alt="Screenshot 2026-12-03 223749" src="https://github.com/user-attachments/assets/6988d749-2c64-4385-b287-273ccc96fc59" />
 <img width="968" height="508" alt="Screenshot 2026-12-03 223756" src="https://github.com/user-attachments/assets/2ebbcf1a-773c-4b8f-b14e-e78e5d01126a" />
@@ -52,16 +55,29 @@ The fence and ground/grass are one big model each so the camera sees one part of
 
 
 
-
-Alexander (Marble ribbon, water shader)
+Alexander (Marble ribbon, water shader, global volumes, fog)
 In order to see the marble roll around, we needed an object inside of it. To do this, I added a ribbon as a child of the ball.
 
-The ribbon has a lit shader with a texturemap, and a SineTime function that changes the color of the shader by subtracting from BaseColor.
-<img width="299" height="115" alt="Screenshot_2026-10-28_002704" src="https://github.com/user-attachments/assets/bb7d8f61-59ca-4eb5-9ee0-ef161f7bfe10" />
+The ribbon has a lit shader with a texturemap, and a SineTime function that changes the color of the texture by subtracting from BaseColor.
 
+<img width="514" height="209" alt="image" src="https://github.com/user-attachments/assets/d0285242-ae17-4e66-afda-5b875c0a12fd" />
 
 I created a water shader by utilizing Tiling and Offset with Time. The surface type is set to be transparent. Since I don’t have a particular texture I want to use, I use gradient noise. There are two different color properties so that negative space isn't just white. 
+After the first check in, I learned about the combine/split and position nodes. By using my existing noise and only feeding the vertical channel of combine, I was able to create a wave effect across the surface similar to one you might see in a lake.
 <img width="925" height="570" alt="Screenshot_2026-10-28_011323" src="https://github.com/user-attachments/assets/c6c76b63-9a0d-4bdc-b7a8-d6551027e10b" />
+<img width="561" height="253" alt="image" src="https://github.com/user-attachments/assets/7fafbd7d-0848-4676-9048-0ad5ae0bc278" />
+
+Because prior feedback said our project wasn't "gamey" enough, I implemented checkpoints to guide the player through the space. Players can time themselves racing through our bumpy terrain using them.
+In the game world, the checkpoints are labeled in order, have a light placed inside, and have a large spinning sign above them.
+The shader uses Booleans to determine what color to present depending on where the player needs to go next, an animated checkerboard pattern similar to those found in races, and a cutout of the checkpoints number. The checkpoints current color also drives the color of their light.
+
+<img width="574" height="233" alt="image" src="https://github.com/user-attachments/assets/bfa96289-852a-4981-b11e-c9c41b5b6bba" />
+<img width="498" height="289" alt="image" src="https://github.com/user-attachments/assets/8bc543b6-8895-4107-8f4d-fcf71fc894c6" />
+<img width="565" height="350" alt="image" src="https://github.com/user-attachments/assets/f8b3f523-79a0-4f03-a6db-df0d518ce6c1" />
+
+I've also implemented two global volumes that activate conditionally on the players position.
+While submerged in the water, a global volume containing a blue LUT and a lens distortion effect activates. The blue LUT helps to change the color of the floor underneath the water, while the lens distortion tries to emulate how light bends while submerged.
+At the sandbox, I've implemented chromatic aberration and fog that gradually fade in and out. The fog is used to emulate a sandstorm, while the chromatic aberration tries to add a heat haze effect. I could have also added a white balance to edit the display temperature.
 
 
 Andre Fiuza (3D artist)
@@ -107,5 +123,3 @@ The sand was my most complicated shader graph in this project in my opinion. It 
 <img width="1280" height="652" alt="image" src="https://github.com/user-attachments/assets/af0a7e09-d6cb-4375-84ae-c02354272055" />
 <img width="746" height="347" alt="image" src="https://github.com/user-attachments/assets/131d45b4-a365-4ddd-bef3-50f002a9d42e" />
 <img width="707" height="346" alt="image" src="https://github.com/user-attachments/assets/a0586b9c-669b-4f9b-aff0-e26982e761fb" />
-
-
