@@ -4192,7 +4192,7 @@ GameObject:
   - component: {fileID: 937877202}
   m_Layer: 0
   m_Name: FogTrigger
-  m_TagString: Untagged
+  m_TagString: Light
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4213,7 +4213,7 @@ MonoBehaviour:
   FogColor: {r: 0.5283019, g: 0.3591724, b: 0.20102045, a: 1}
   MaxFogDensity: 0.05
   FogTransitionSeconds: 5
-  globalVolume: {fileID: 0}
+  globalVolume: {fileID: 1110224942}
   maxAberration: 0.7
 --- !u!65 &937877202
 BoxCollider:
@@ -4943,7 +4943,7 @@ GameObject:
   - component: {fileID: 1110224942}
   m_Layer: 0
   m_Name: Global Volume
-  m_TagString: Untagged
+  m_TagString: Light
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
