@@ -17,20 +17,11 @@ public class CameraTriggerTest : MonoBehaviour
     {
         if (camera.transform.position.y < triggerHeight)
         {
-            Debug.Log("Camera position y is less than " + triggerHeight);
             globalVolume.SetActive(true);
         }
         else
         {
             globalVolume.SetActive(false);
-        }
-    }
-
-    public void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("MainCamera"))
-        {
-            Debug.Log("Camera Triggered");
         }
     }
 }
