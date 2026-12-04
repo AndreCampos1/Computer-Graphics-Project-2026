@@ -88,13 +88,15 @@ Attempted to make a swaying grass effect. It got really confusing since I follow
 <img width="1358" height="618" alt="Screenshot 2026-10-28 010800" src="https://github.com/user-attachments/assets/fd80f9ac-40a3-4129-a455-0f9b01a76e78" />
 
   Course Final Notes:
+  
 For the final project I made multiple different shaders for the environment. I started by making a simple normal and texture map in Shader Graph so that I can add multiple different details to all the objects of the scene. I also made public functions for the smoothness, metallic strength, normal strength, tiling, and tint for flexibility since this one shader can be used to make multiple materials for the scene, so I thought it was a great default shader.
 <img width="1278" height="653" alt="image" src="https://github.com/user-attachments/assets/d683e7ce-20fd-4531-82f9-1c4dce6c3665" />
 Multiple examples of shaders with said Normal shader.
 <img width="668" height="353" alt="image" src="https://github.com/user-attachments/assets/bbee03ad-b9e3-4915-86d4-8617b0602cdb" />
-All diffuse and normals I used were grabbed online. Apart from the brick and pillar diffuse and normals since made those for modelling class. 
+All diffuse and normals I used were grabbed online. Apart from the brick and pillar diffuse and normals, I made those for modelling class. I used them only because it would take far too long to make all the shaders in the scene one by one, and we wanted to focus more on certain shaders like the glass and grass since they are more complicated to make more realistic.
 <img width="654" height="339" alt="image" src="https://github.com/user-attachments/assets/6e3876ce-d184-4398-a3fc-fc824aa761d5" />
 
+References
 
 Fence: https://ambientcg.com/view?id=Wood092
 
@@ -110,17 +112,30 @@ Rock: https://ambientcg.com/view?id=Rock028
 
 Concrete: https://ambientcg.com/view?id=Concrete044D
 
+My Brick 
+<img width="1023" height="641" alt="Screenshot 2026-12-03 113753" src="https://github.com/user-attachments/assets/ff4c490d-158c-4fb5-bf6a-7169087e7cb1" />
+<img width="1032" height="647" alt="Screenshot 2026-12-03 113738" src="https://github.com/user-attachments/assets/9c3d32d8-9142-4e96-9fe6-c67cfbb26b24" />
+My Pillar
+<img width="1038" height="422" alt="Screenshot 2026-12-03 114025" src="https://github.com/user-attachments/assets/0be93439-8542-4e3f-9ffa-bd8cd2bf5fb2" />
+<img width="1032" height="557" alt="Screenshot 2026-12-03 114015" src="https://github.com/user-attachments/assets/42c844ce-7458-4207-8564-fd0bd816b6f4" />
+
+
 Grass
+
 I then also finished my grass shader from before, by improving its frequency and also its texturing made by me and not using an online image. I did this shader by first focusing in the grass movement in the wind, this part was difficult but satisfying to complete, since it improved the liveness of the environment its naturall like movement that grass has in real life. I did this by copying the moving grass we did in class, but I then added a clamp to the bottom of the grass so that it feels like it's stuck to the floor while the top of it moves more drastically. I also made my own texture for the grass by grabbing a voronoid and scaling it extremely low, which made a very interesting and simple texture for it. I then did one pass through colour 1 and then multiplied with one minus and multiplied into colour two, then combined both colours so the grass didn't have a single colour and had more texture. The hardest part of this texture was the clamping part since I need the bottom to not move, I found out by just using multiple different nodes, but the best one I found was the clamp node to do that.
 <img width="831" height="455" alt="image" src="https://github.com/user-attachments/assets/6c388641-5904-4aea-9d3e-b82b5bfe53e4" />
 <img width="741" height="470" alt="image" src="https://github.com/user-attachments/assets/08b51396-664b-4c46-ae35-660dc06e31ab" />
 
+
 Glass
+
 The way that I did the glass or windows differently is that I used that same normal shader that I used and then gave it an adjustable specular. I also gave it a scaled-up noise modifier to give the glass more variety since glass in real life always has some sort of imperfection like scratches and smudges.
 <img width="1278" height="653" alt="image" src="https://github.com/user-attachments/assets/a9730360-3bc7-42c6-ac0a-9cab65cdec9a" />
 <img width="797" height="294" alt="image" src="https://github.com/user-attachments/assets/a3db861a-060e-4ac7-ae05-f674ea9ebd71" />
 
+
 Wavy Sand
+
 The sand was my most complicated shader graph in this project in my opinion. It uses normal, texturing, Fresnel, and moves like the grass shader I did. My goal was to make a shader that made the sand hill feel like a mirage, since you are a small marble rolling through a hill of sand. I also wanted the waving section of the sand to only work by a how far it was from the camera, but I couldn't find a way to implement it into the waving node section that I had, so I gave up with that idea. The sand hill gave the scene a great feeling that it made you imagine things due to its temperature, plus its Fresnel effect with a yellow hint allows the sand hills to feel more sandy and reflective, giving a feeling that light is reflecting from the sand into your "eyes".
 <img width="1280" height="652" alt="image" src="https://github.com/user-attachments/assets/af0a7e09-d6cb-4375-84ae-c02354272055" />
 <img width="746" height="347" alt="image" src="https://github.com/user-attachments/assets/131d45b4-a365-4ddd-bef3-50f002a9d42e" />
