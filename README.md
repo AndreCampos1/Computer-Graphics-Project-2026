@@ -78,6 +78,8 @@ The shader uses Booleans to determine what color to present depending on where t
 I've also implemented two global volumes that activate conditionally on the players position.
 While submerged in the water, a global volume containing a blue LUT and a lens distortion effect activates. The blue LUT helps to change the color of the floor underneath the water, while the lens distortion tries to emulate how light bends while submerged.
 At the sandbox, I've implemented chromatic aberration and fog that gradually fade in and out. The fog is used to emulate a sandstorm, while the chromatic aberration tries to add a heat haze effect. I could have also added a white balance to edit the display temperature.
+<img width="605" height="317" alt="image" src="https://github.com/user-attachments/assets/9eb25ef6-5b47-402d-8ada-73120b7da1a1" />
+<img width="604" height="327" alt="image" src="https://github.com/user-attachments/assets/e7422598-890d-4d23-b54a-d618b3e9e438" />
 
 
 Andre Fiuza (3D artist)
