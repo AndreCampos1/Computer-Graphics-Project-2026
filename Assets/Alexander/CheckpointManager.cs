@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class CheckpointManager : MonoBehaviour
@@ -27,6 +26,7 @@ public class CheckpointManager : MonoBehaviour
 
     public void PromptCheckpointManager(Collider checkpointTrigger)
     {
+
         if (checkpointTrigger.gameObject == currentCheckpoint)
         {
             Debug.Log("Checkpoint Triggered");

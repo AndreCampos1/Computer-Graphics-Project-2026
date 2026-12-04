@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 2696139385679058847}
   - component: {fileID: 8245224144605046918}
   - component: {fileID: 7753365875509055780}
+  - component: {fileID: 1464622457567250312}
+  - component: {fileID: 417072288632066901}
   m_Layer: 0
   m_Name: CheckpointCylinder
   m_TagString: Untagged
@@ -101,6 +103,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objRenderer: {fileID: 0}
   objMaterial: {fileID: 0}
+--- !u!114 &1464622457567250312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502723520507065173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d421d15c1735479e15cb42c6e6503, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  checkpointTrigger: {fileID: 0}
+  checkpointManager: {fileID: 0}
+  Label: {fileID: 8659067895599106948}
+  backLabel: {fileID: 2729304829584378874}
+  rotationSpeed: 50
+  checkpointMaterial: {fileID: 0}
+  checkpointLight: {fileID: 8794894221309306035}
+  objRenderer: {fileID: 0}
+  objMaterial: {fileID: 0}
+  labelRenderer: {fileID: 7757106104156483969}
+  labelMaterial: {fileID: 0}
+  rotatingLabelRenderer: {fileID: 4064786448886268652}
+  rotatingLabelMaterial: {fileID: 0}
+--- !u!136 &417072288632066901
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502723520507065173}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5000001
+  m_Height: 5.9341383
+  m_Direction: 1
+  m_Center: {x: 0.000000047683717, y: 0.46706867, z: -0.00000009536743}
 --- !u!1 &2729304829584378874
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,8 +261,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3081623836593974640}
-  - component: {fileID: 8024821372271196087}
-  - component: {fileID: 4535581330260429703}
   m_Layer: 0
   m_Name: Checkpoint
   m_TagString: Untagged
@@ -239,47 +287,6 @@ Transform:
   - {fileID: 176450296735637311}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8024821372271196087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3998591889396825583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d7d421d15c1735479e15cb42c6e6503, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  checkpointTrigger: {fileID: 4535581330260429703}
-  Label: {fileID: 8659067895599106948}
-  backLabel: {fileID: 2729304829584378874}
-  rotationSpeed: 50
-  checkpointMaterial: {fileID: 0}
-  checkpointLight: {fileID: 8794894221309306035}
---- !u!136 &4535581330260429703
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3998591889396825583}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 2.5
-  m_Height: 7
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8659067895599106948
 GameObject:
   m_ObjectHideFlags: 0

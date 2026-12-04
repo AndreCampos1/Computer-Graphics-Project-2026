@@ -5,7 +5,7 @@ public class CheckpointInstance : MonoBehaviour
 {
     [Header("CheckpointManagement")]
     public Collider checkpointTrigger;
-    private CheckpointManager checkpointManager;
+    public CheckpointManager checkpointManager;
 
     [Header("Label rotation")]
     public GameObject Label;
@@ -16,8 +16,26 @@ public class CheckpointInstance : MonoBehaviour
     public Material checkpointMaterial;
     [SerializeField] public GameObject checkpointLight;
 
+    public Renderer objRenderer;
+    public Material objMaterial;
+    public Renderer labelRenderer;
+    public Material labelMaterial;
+    public Renderer rotatingLabelRenderer;
+    public Material rotatingLabelMaterial;
+
     private void Start()
     {
+        objRenderer = this.GetComponent<Renderer>();
+        objMaterial = objRenderer.material;
+
+        labelMaterial = labelRenderer.material;
+        rotatingLabelMaterial = rotatingLabelRenderer.material;
+
+        if (this.GetComponent<Collider>() != null)
+        {
+            checkpointTrigger = this.GetComponent<Collider>();
+        }
+
         checkpointManager = GameObject.Find("Checkpoints folder").GetComponent<CheckpointManager>();
     }
 
@@ -38,13 +56,29 @@ public class CheckpointInstance : MonoBehaviour
 
     public void IsCurrentCheckpoint()
     {
-        checkpointMaterial.SetInt("_IsCurrent", 1);
-        checkpointLight.GetComponent<Light>().color = checkpointMaterial.GetColor("_CurrentColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_CurrentColor"), 1f);
+        objMaterial.SetInt("_IsCurrent", 1);
+        objMaterial.SetInt("_IsPast", 0);
+
+        labelMaterial.SetInt("_IsCurrent", 1);
+        labelMaterial.SetInt("_IsPast", 0);
+
+        rotatingLabelMaterial.SetInt("_IsCurrent", 1);
+        rotatingLabelMaterial.SetInt("_IsPast", 0);
+
+        checkpointLight.GetComponent<Light>().color = objMaterial.GetColor("_CurrentColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_CurrentColor"), 1f);
     }
 
     public void IsPastCheckpoint()
     {
-        checkpointMaterial.SetInt("_IsPast", 1);
-        checkpointLight.GetComponent<Light>().color = checkpointMaterial.GetColor("_PastColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_PastColor"), 1f);
+        objMaterial.SetInt("_IsCurrent", 0);
+        objMaterial.SetInt("_IsPast", 1);
+
+        labelMaterial.SetInt("_IsCurrent", 0);
+        labelMaterial.SetInt("_IsPast", 1);
+
+        rotatingLabelMaterial.SetInt("_IsCurrent", 0);
+        rotatingLabelMaterial.SetInt("_IsPast", 1);
+        
+        checkpointLight.GetComponent<Light>().color = objMaterial.GetColor("_PastColor"); //LinearColor.Convert(GetComponent<Renderer>().material.GetColor("_PastColor"), 1f);
     }
 }
