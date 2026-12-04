@@ -66,8 +66,8 @@ Material:
     - _Wave: 2
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Color_1: {r: 0.031149838, g: 0.22012573, b: 0.037149094, a: 0}
-    - _Color_2: {r: 0.22672331, g: 0.37106913, b: 0.19020207, a: 0}
+    - _Color_1: {r: 0, g: 0.17610055, b: 0.0036687476, a: 0}
+    - _Color_2: {r: 0.099119745, g: 0.26415092, b: 0.05897707, a: 0}
     - _Wave_size: {r: 10, g: 10, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
