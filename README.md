@@ -37,6 +37,20 @@ When the key is pressed, all the shader properties are disabled. After that, the
 <img width="580" height="366" alt="Screenshot 2026-10-27 213546" src="https://github.com/user-attachments/assets/86fd0957-667c-423f-86b2-2169bb5f1510" />
 <img width="607" height="192" alt="Screenshot 2026-10-27 213556" src="https://github.com/user-attachments/assets/109088f9-dc76-447b-9e6d-daac866d5724" />
 
+I added a way to toggle shaders on/off, to satisfy the requirement by pressing 1 and 2. I did so by putting a script on everything that I want the material to change and made it so that the material is swapped with the default one at the same time.
+<img width="627" height="667" alt="image" src="https://github.com/user-attachments/assets/0bd0234d-da63-40eb-8a39-2ac5d6afdde4" />
+<img width="1392" height="590" alt="image" src="https://github.com/user-attachments/assets/9b1c4d91-fb97-46a8-9afb-59b1a1a151ef" />
+
+We didn't know if what the requirement meant by "Lighting and some effects (at least two) must be able to be TOGGLED on/off" meant directional light and such, so what I did is add a script that gets all the objects with the "Light" tag and disables it. Effects can also be tagged and disabled.
+<img width="348" height="200" alt="image" src="https://github.com/user-attachments/assets/9c4dd06e-1d04-4d92-bf68-d25e3917e861" />
+<img width="1061" height="552" alt="Screenshot 2026-12-03 223749" src="https://github.com/user-attachments/assets/6988d749-2c64-4385-b287-273ccc96fc59" />
+<img width="968" height="508" alt="Screenshot 2026-12-03 223756" src="https://github.com/user-attachments/assets/2ebbcf1a-773c-4b8f-b14e-e78e5d01126a" />
+
+I also made a camera occlusion, however some of the models were too big and ended up not being occluded properly.
+<img width="1077" height="478" alt="image" src="https://github.com/user-attachments/assets/5e964beb-71d2-4b19-9beb-e74a16b49208" />
+The fence and ground/grass are one big model each so the camera sees one part of it and doesn't occlude the one it isn't seeing.
+
+
 
 
 Alexander (Marble ribbon, water shader)
